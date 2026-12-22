@@ -1119,7 +1119,7 @@ async function sendBlob(blob, onProgress, onRetry) {
   }
 }
 // ملف كبير: ينرفع قطع، وبعدها GitHub يجمّعه
-async function uploadBig(file, rel, show, onRetry) {
+async function uploadBig(file, rel, show, onRetry, onSave) {
   const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, "0")).join("");
   const dir = ".naql/parts/" + id + "/", parts = [];
   for (let off = 0; off < file.size; off += PIECE) {
@@ -1127,6 +1127,7 @@ async function uploadBig(file, rel, show, onRetry) {
     const sha = await sendBlob(piece, p => show(off + p * piece.size), onRetry);
     parts.push({path: dir + String(parts.length).padStart(4, "0"), sha});
   }
+  onSave();
   await pushChange("رفع ملف كبير", () => [...parts, {path: dir + "meta.json",
     content: JSON.stringify({path: rel, size: file.size, parts: parts.length})}]
     .map(e => ({mode: "100644", type: "blob", ...e})));
@@ -1234,7 +1235,7 @@ async function uploadGitHub(list) {
       };
       const retry = () => { meta.textContent = "انقطع الاتصال، بحاول مرة ثانية…"; };
       if (file.size > BIG_FILE) {
-        await uploadBig(file, rel, show, retry); big++;
+        await uploadBig(file, rel, show, retry, () => { meta.textContent = "جاري الحفظ…"; }); big++;
         meta.textContent = "✓ انرفع. GitHub يجهّزه الحين";
       } else {
         entries.push({path: "files/" + rel, sha: await sendBlob(file, p => show(p * file.size), retry)});
@@ -1252,11 +1253,11 @@ async function uploadGitHub(list) {
     if (entries.length) await commit(entries);
     q("#newDir").value = "";
     msg.textContent = `✓ تم رفع ${up.length} ملف. ` + (big
-      ? "الملفات الكبيرة تظهر في القائمة خلال 2 إلى 10 دقايق حسب حجمها."
+      ? "الملفات الكبيرة تظهر في القائمة خلال دقيقتين إلى ربع ساعة حسب حجمها. تقدر تسكّر الصفحة الحين."
       : "بتظهر في القائمة خلال دقيقة إلى دقيقتين.");
     q("#upShare").onclick = () => shareItems(up);
     q("#upShare").classList.remove("hidden");
-    (async () => { for (let k = 0; k < (big ? 40 : 12); k++) { await sleep(15000); last = ""; await load(); } })();
+    (async () => { for (let k = 0; k < (big ? 60 : 12); k++) { await sleep(15000); last = ""; await load(); } })();
   } catch (e) {
     msg.className = "msg err";
     msg.textContent = (e.status === 401 || e.status === 403)
