@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>نقل الملفات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نقل">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#1d2330;--muted:#6b7280;--accent:#0f766e;--accent2:#e6f4f2;--line:#e5e7eb;--warn:#b45309;--sel:#eef8f6;--err:#b91c1c;--on:#fff;--nav:0px}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1b2027;--text:#e8eaed;--muted:#9aa3ae;--accent:#2dd4bf;--accent2:#12312e;--line:#2a313a;--warn:#f59e0b;--sel:#16302c;--err:#f87171;--on:#062b27}}
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%}
+body{padding-bottom:var(--nav)}
+body.has-bar{padding-bottom:calc(150px + var(--nav))}
+.wrap{max-width:820px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 16px}
+h1{font-size:24px;margin:8px 0 6px}
+h2{font-size:17px;margin:0 0 10px;overflow-wrap:anywhere}
+/* الصفحات الثلاث */
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;margin:0 0 14px}
+.tabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:15px;font-weight:600}
+.tabs a svg{width:22px;height:22px;flex:0 0 auto}
+.tabs a:hover{background:var(--accent2)}
+.tabs a[aria-current=page]{background:var(--accent);color:var(--on)}
+.tabs .n{font-size:12px;font-weight:700;min-width:20px;padding:1px 6px;border-radius:999px;background:var(--line);color:var(--text);text-align:center}
+.tabs a:focus-visible,.btn:focus-visible,.v-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body.guest .tabs{display:none}
+@media (max-width:699px){
+ body:not(.guest){--nav:calc(66px + env(safe-area-inset-bottom))}
+ .tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;margin:0;border-radius:0;border-width:1px 0 0;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));height:var(--nav)}
+ .tabs a{flex-direction:column;gap:3px;padding:4px;font-size:12px;position:relative}
+ .tabs a[aria-current=page]{background:none;color:var(--accent)}
+ .tabs .n{position:absolute;top:0;left:calc(50% - 34px);font-size:11px;min-width:18px;padding:0 5px}
+}
+/* الرفع */
+.lbl{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}
+.lbl select,.lbl .field{width:100%;flex:none}
+#drop{padding:34px 16px}
+#drop svg{width:44px;height:44px;color:var(--accent);margin-bottom:6px}
+#drop .btn{font-size:17px;padding:13px 26px}
+.acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* المشاركة */
+.acts2 .btn{flex:1 1 130px}
+#shBox{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+#shBox>.t{flex:1 1 260px;min-width:0}
+#qr img,#qr canvas{width:200px;height:200px}
+#shList{max-height:380px;overflow:auto;margin-top:10px}
+#shList .row{cursor:pointer}
+#shList .thumb{width:36px;height:36px}
+@media (max-width:699px){#shBox{justify-content:center}}
+.sub{color:var(--muted);margin:0 0 6px;font-size:14px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--warn);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.qrbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#qr{background:#fff;padding:10px;border-radius:10px;line-height:0}
+.url{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all;background:var(--accent2);padding:8px 10px;border-radius:8px;display:inline-block}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.drop.over{border-color:var(--accent);background:var(--accent2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:var(--on);border:0;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.small{padding:7px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:15px;margin-bottom:10px}
+.crumbs a{color:var(--accent);text-decoration:none;padding:2px 4px;border-radius:6px}
+.crumbs a:hover{background:var(--accent2)}
+.crumbs span.sep{color:var(--muted)}
+.crumbs b{padding:2px 4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.field{flex:1 1 180px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:15px;font-family:inherit}
+select{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px;font-family:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.head{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.row .btn.small{padding:7px 10px}
+.btn.danger{background:var(--err);color:#fff;border-color:var(--err)}
+.btn.ghost.danger{background:transparent;color:var(--err)}
+body:not(.owner) .own{display:none!important}
+.ra{display:flex;gap:8px;flex:0 0 auto}
+@media (max-width:560px){#vSize{flex:1 0 100%!important}.v-bot{gap:8px}.v-bot .v-btn{flex:1 1 auto;padding:9px 8px;text-align:center}.owner .ra{gap:0}.owner .ra .btn.small{border-color:transparent;padding:9px 7px}}
+.row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.sel{background:var(--sel)}
+.row input[type=checkbox],.head input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer}
+.thumb{width:44px;height:44px;border-radius:8px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;overflow:hidden;background:#64748b;letter-spacing:.3px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.t-dir{background:#d97706;font-size:22px}
+.t-img{background:#7c3aed}.t-vid{background:#dc2626}.t-aud{background:#db2777}.t-doc{background:#2563eb}.t-zip{background:#4b5563}
+.info{flex:1;min-width:0;cursor:pointer}
+.nm{overflow-wrap:anywhere;line-height:1.35}
+.meta{color:var(--muted);font-size:12px;margin-top:2px}
+.meta .exp{color:var(--warn)}
+.prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+.empty{color:var(--muted);text-align:center;padding:22px}
+.msg{font-size:14px;margin-top:10px}
+.msg.err{color:var(--err)}
+.hidden{display:none!important}
+.bar{position:fixed;z-index:30;left:0;right:0;bottom:var(--nav);background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:12px 16px}
+body.guest .bar{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar .txt{flex:1;min-width:140px;font-size:14px}
+/* طريقة العرض */
+.viewbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--text);padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--on)}
+.sizer{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);flex:1;min-width:150px;max-width:280px}
+.sizer input{flex:1;accent-color:var(--accent)}
+/* المعرض */
+#list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tile,140px),1fr));gap:8px;padding-top:8px}
+#list.grid .empty{grid-column:1/-1}
+.tile{position:relative;border-radius:10px;overflow:hidden;background:var(--line);aspect-ratio:1;cursor:pointer;user-select:none;-webkit-user-select:none}
+#list.big .tile{aspect-ratio:4/3;background:#000}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#list.big .tile img,#list.big .tile video{object-fit:contain}
+.tile .ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-weight:700;font-size:clamp(12px,calc(var(--tile,140px) / 7),40px)}
+.tile .ph small{font-weight:400;font-size:12px;opacity:.85}
+.tile input{position:absolute;top:6px;inset-inline-start:6px;width:24px;height:24px;z-index:2;accent-color:var(--accent);cursor:pointer;margin:0}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .cap span{display:block;opacity:.8;font-size:11px}
+.tile .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;pointer-events:none}
+.tile.sel{outline:3px solid var(--accent);outline-offset:-3px}
+.tile.sel::after{content:"";position:absolute;inset:0;background:rgba(15,118,110,.18);pointer-events:none}
+/* العارض بملء الشاشة */
+.viewer{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;color:#fff}
+.v-top,.v-bot{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(0,0,0,.6);z-index:2}
+.v-top{padding-top:calc(10px + env(safe-area-inset-top))}
+.v-bot{padding-bottom:calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap}
+.v-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.v-count{font-size:13px;opacity:.8}
+.v-btn{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.v-btn.on{background:var(--accent);color:var(--on)}
+.v-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.v-stage img,.v-stage video{max-width:100%;max-height:100%;object-fit:contain}
+.v-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:30px;cursor:pointer}
+.v-nav:disabled{opacity:.2;cursor:default}
+.v-prev{inset-inline-start:10px}
+.v-next{inset-inline-end:10px}
+@media (hover:none){.v-nav{display:none}}
+.v-stage iframe{width:100%;height:100%;border:0;background:#fff}
+.v-card{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px;max-width:90%}
+.v-card .thumb{width:110px;height:110px;border-radius:20px;font-size:26px}
+.v-card p{margin:0;overflow-wrap:anywhere}.v-card .m{opacity:.75;font-size:14px}
+.v-card audio{width:min(420px,86vw)}
+.v-text{align-self:stretch;width:100%;max-width:860px;margin:0;padding:18px;overflow:auto;background:var(--card);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Consolas,monospace;text-align:start}
+.shared{border-color:var(--accent);background:var(--accent2)}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--nav));transform:translateX(-50%);z-index:70;background:#1d2330;color:#fff;border-radius:12px;padding:11px 18px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px);text-align:center;overflow-wrap:anywhere}
+/* التثبيت والحفظ في التلفون */
+.install{border-color:var(--accent)}
+.install ol{margin:8px 0 12px;padding-inline-start:22px;line-height:1.8;font-size:14px}
+.saver{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.saver .box{background:var(--card);color:var(--text);border-radius:16px;padding:18px;width:100%;max-width:460px}
+.saver .acts{display:flex;gap:10px;margin-top:14px}
+.saver .acts .btn{flex:1}
+</style>
+</head>
+<body><div class="wrap">
+<h1 id="title">نقل الملفات</h1>
+<nav class="tabs" aria-label="صفحات البرنامج">
+ <a href="#up" id="navUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>رفع<span class="n hidden" id="navUpN">…</span></a>
+ <a href="#/" id="navFiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>الملفات<span class="n hidden" id="navFilesN"></span></a>
+ <a href="#share" id="navShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>المشاركة</a>
+</nav>
+<p class="sub hidden" id="folderLine"></p>
+<p class="note" id="note"></p>
+
+<div class="card install hidden" id="installCard">
+ <b>📲 ثبّت التطبيق على تلفونك</b>
+ <ol id="installSteps"></ol>
+ <button class="btn small hidden" id="installBtn">تثبيت</button>
+ <button class="btn ghost small" id="installNo">مو الحين</button>
+</div>
+
+<!-- صفحة 1: الرفع -->
+<section data-page="up" class="hidden">
+<div class="card" id="upCard">
+ <div id="upLocked">
+  <h2>الرفع لصاحب الصفحة فقط</h2>
+  <p class="sub">تقدر تشوف الملفات وتنزّلها من صفحة «الملفات» بدون مفتاح.</p>
+  <div id="tokenBox" class="hidden">
+   <p class="sub">الصق مفتاح GitHub (Fine-grained token). ينحفظ على هالجهاز بس، وما ينرسل لأي مكان غير GitHub.</p>
+   <div class="tools">
+    <input class="field" id="token" type="password" autocomplete="off" placeholder="github_pat_…" dir="ltr">
+    <button class="btn" id="saveToken">حفظ</button>
+   </div>
+   <div class="msg" id="tokenMsg"></div>
+  </div>
+  <button class="btn ghost small" id="showToken" style="margin-top:8px">أنا صاحب الصفحة، أبغى أرفع ملفات</button>
+ </div>
+ <div id="upOpen" class="hidden">
+  <div class="drop" id="drop">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V5m-4 4 4-4 4 4M6.5 18A4.5 4.5 0 0 1 6 9.1 6 6 0 0 1 17.7 10 4 4 0 0 1 17.5 18"/></svg>
+   <p style="margin:0 0 12px" id="dropText">اسحب الملفات هنا أو</p>
+   <label class="btn">اختر ملفات<input type="file" id="pick" multiple hidden></label>
+   <p class="sub" id="upLimit" style="margin:14px 0 0">أكبر حجم للملف الواحد 2 جيجا.</p>
+  </div>
+  <div class="tools" style="margin:14px 0 0">
+   <label class="lbl">ارفع إلى<select id="dest"></select></label>
+   <label class="lbl">مجلد جديد داخله (اختياري)<input class="field" id="newDir" placeholder="اسم المجلد"></label>
+  </div>
+ </div>
+</div>
+<div class="card hidden" id="upsCard">
+ <h2>الملفات اللي رفعتها</h2>
+ <div id="uploads"></div>
+ <div class="msg" id="upMsg"></div>
+ <div class="acts2 hidden" id="upDone">
+  <button class="btn" id="upShare">🔗 مشاركة</button>
+  <button class="btn ghost" id="upView">عرضها في الملفات</button>
+ </div>
+</div>
+<p style="margin:0 4px 14px;display:flex;gap:16px;flex-wrap:wrap" id="keyLinks">
+ <button class="link hidden" id="copyKey">نسخ المفتاح (عشان تحطه في التطبيق)</button>
+ <button class="link" id="forget">إزالة المفتاح من هالجهاز</button>
+</p>
+</section>
+
+<!-- صفحة 3: المشاركة -->
+<section data-page="share" class="hidden">
+<div class="card">
+ <div id="shBox">
+  <div id="qr"></div>
+  <div class="t">
+   <h2 id="shTitle"></h2>
+   <p class="sub" id="shNote"></p>
+   <span class="url" id="shUrl"></span>
+   <p class="sub hidden" style="margin:10px 0 0" id="lanAlt">على نفس الواي فاي (أسرع): <span class="url" id="lanUrl"></span></p>
+   <div class="acts2">
+    <button class="btn" id="shSend">إرسال الرابط</button>
+    <button class="btn" id="shCopy">نسخ الرابط</button>
+    <a class="btn ghost" id="shWa" target="_blank" rel="noopener">واتساب</a>
+   </div>
+  </div>
+ </div>
+ <div class="empty hidden" id="shEmpty">حدد ملف أو مجلد من تحت عشان يطلع الرابط.</div>
+</div>
+<div class="card">
+ <h2>وش تبغى تشارك؟</h2>
+ <div class="seg" id="shMode"><button data-m="all">كل الملفات</button><button data-m="some">ملفات أحددها</button></div>
+ <div id="shPick">
+  <input class="field" id="shQ" type="search" placeholder="ابحث في كل الملفات…" style="width:100%;margin-top:12px">
+  <div id="shList"></div>
+ </div>
+ <p class="sub" id="shWarn" style="margin:12px 0 0">أي أحد عنده الرابط يقدر يفتح «كل الملفات» كذلك، فلا ترفع شي خاص.</p>
+</div>
+</section>
+
+<!-- صفحة 2: الملفات والمعاينة -->
+<section data-page="files">
+<div class="card shared hidden" id="sharedCard">
+ <p class="sub" id="sharedText" style="margin:6px 0 12px"></p>
+ <button class="btn small" id="sharedDl"></button>
+ <button class="btn ghost small" id="sharedAll">عرض كل الملفات</button>
+</div>
+
+<div class="card">
+ <div class="crumbs" id="crumbs"></div>
+ <div class="tools">
+  <input class="field" id="q" type="search" placeholder="ابحث هنا…">
+  <select id="sort" aria-label="الترتيب">
+   <option value="new">الأحدث أول</option>
+   <option value="old">الأقدم أول</option>
+   <option value="name">بالاسم</option>
+   <option value="big">الأكبر حجمًا</option>
+  </select>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div class="viewbar">
+  <div class="seg" id="viewSeg">
+   <button data-v="list">☰ قائمة</button>
+   <button data-v="grid">▦ معرض</button>
+  </div>
+  <label class="sizer" id="sizer">🔍<input type="range" id="tileSize" min="1" max="5" step="1" aria-label="حجم الصور"></label>
+ </div>
+ <div class="head">
+  <input type="checkbox" id="all" aria-label="تحديد الكل">
+  <label for="all" style="flex:1;cursor:pointer">تحديد الكل (<span id="count">0</span>)</label>
+  <button class="btn ghost small" id="refresh">تحديث</button>
+ </div>
+ <div id="list"><div class="empty">جاري التحميل…</div></div>
+</div>
+</section>
+
+</div>
+
+<div class="bar hidden" id="bar">
+ <div class="in">
+  <div class="txt" id="barTxt"></div>
+  <button class="btn ghost small" id="clearSel">إلغاء التحديد</button>
+  <button class="btn ghost small danger own" id="delSel">🗑 حذف</button>
+  <button class="btn ghost small" id="shareSel">🔗 مشاركة</button>
+  <button class="btn ghost small hidden" id="zipSel">ZIP</button>
+  <button class="btn" id="dlSel">⬇ تنزيل المحدد</button>
+ </div>
+</div>
+
+<div class="viewer hidden" id="viewer" role="dialog" aria-label="عرض الملف">
+ <div class="v-top">
+  <button class="v-btn" id="vClose" aria-label="إغلاق">✕</button>
+  <div class="v-name" id="vName" dir="auto"></div>
+  <div class="v-count" id="vCount"></div>
+ </div>
+ <div class="v-stage" id="vStage">
+  <button class="v-nav v-prev" id="vPrev" aria-label="السابق">›</button>
+  <div id="vMedia" style="display:contents"></div>
+  <button class="v-nav v-next" id="vNext" aria-label="التالي">‹</button>
+ </div>
+ <div class="v-bot">
+  <span class="v-count" id="vSize" style="flex:1"></span>
+  <button class="v-btn own" id="vDel" aria-label="حذف">🗑 حذف</button>
+  <button class="v-btn" id="vShare">🔗 مشاركة</button>
+  <button class="v-btn" id="vSel">☐ تحديد</button>
+  <a class="v-btn" id="vDl" download>⬇ تنزيل</a>
+ </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<div class="saver hidden" id="saver" role="dialog" aria-label="حفظ في التلفون">
+ <div class="box">
+  <b id="svTitle"></b>
+  <p class="sub" id="svText" style="margin:6px 0 0"></p>
+  <div class="prog" id="svProg"><i></i></div>
+  <div class="acts">
+   <button class="btn ghost" id="svNo">إلغاء</button>
+   <button class="btn hidden" id="svYes">💾 حفظ</button>
+  </div>
+ </div>
+</div>
+
+<script>
+// لو الصفحة على دومين خاص (مو github.io) اكتب هنا "اسم-الحساب/اسم-المستودع"
+const CONFIG = { repo: "", branch: "main" };
+// برنامج الكمبيوتر يستخدم نفس هالصفحة، ويحط بياناته هنا. في GitHub تبقى null
+const LOCAL = null;
+
+const q = s => document.querySelector(s);
+const enc = encodeURIComponent;
+const TYPES = {
+  img: ["jpg","jpeg","png","gif","webp","heic","heif","bmp","svg","avif","tif","tiff"],
+  vid: ["mp4","mov","m4v","mkv","avi","webm","3gp","wmv","flv"],
+  aud: ["mp3","m4a","wav","aac","ogg","flac","opus","wma","amr"],
+  doc: ["pdf","doc","docx","xls","xlsx","ppt","pptx","txt","csv","rtf","odt","ods","odp","pages","numbers","key","md","json"],
+  zip: ["zip","rar","7z","tar","gz","apk","exe","msi","dmg"]
+};
+const FILTERS = [["all","الكل"],["img","صور"],["vid","فيديو"],["aud","صوت"],["doc","مستندات"],["other","أخرى"]];
+const WEB_IMG = ["jpg","jpeg","png","gif","webp","bmp","svg","avif"];
+const MAX_UPLOAD = 2 * 1024 * 1024 * 1024 - 1;     // حد GitHub للملف الواحد
+const BIG_FILE = 50 * 1024 * 1024;                 // أكبر من كذا ينرفع قطع ويروح في Releases
+const PIECE = 30 * 1024 * 1024;
+
+let files = [];          // [{path,size,added}]
+const bigUrl = new Map();        // روابط الملفات الكبيرة
+let listed = [];         // القائمة المنشورة كاملة، حتى اللي توّك حذفته
+let hours = 24, clockOffset = 0, last = "";
+let cur = "", filter = "all", sortBy = "new", query = "";
+const sel = new Map();   // path -> {type,size,name}
+
+// ---------- أدوات ----------
+function ext(n) { const i = n.lastIndexOf("."); return i > 0 ? n.slice(i + 1).toLowerCase() : ""; }
+function kind(it) {
+  if (it.type === "dir") return "dir";
+  const e = ext(it.name);
+  for (const k in TYPES) if (TYPES[k].includes(e)) return k;
+  return "other";
+}
+function size(n) {
+  const u = ["B", "KB", "MB", "GB"]; let i = 0;
+  while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return (i ? n.toFixed(1) : n) + " " + u[i];
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const nowSec = () => Date.now() / 1000 + clockOffset;
+function left(added) {
+  const s = added + hours * 3600 - nowSec();
+  if (s <= 60) return "ينحذف خلال دقايق";
+  if (s < 3600) return "ينحذف بعد " + Math.ceil(s / 60) + " د";
+  return "ينحذف بعد " + Math.ceil(s / 3600) + " س";
+}
+const expiry = added => hours === Infinity ? "" : left(added);      // فاضي لو الملفات ما تنحذف تلقائيًا
+const dot = t => t ? " · " + t : "";
+const localApi = (path, extra = "") => path + "?k=" + enc(LOCAL.k) + extra;
+function dlUrl(p) { return LOCAL ? fileUrl(p) + "&dl=1" : fileUrl(p); }
+function fileUrl(p) {
+  if (LOCAL) return localApi("/f", "&path=" + enc(p));
+  if (bigUrl.has(p)) return bigUrl.get(p);
+  return "files/" + p.split("/").map(enc).join("/");
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function stored(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+function loadScript(src) {
+  return new Promise((ok, fail) => {
+    const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  });
+}
+
+// ---------- نوع الجهاز ----------
+const UA = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(UA);
+const isPhone = isIOS || isAndroid;
+const iosShare = isIOS && !!navigator.canShare;      // يحتاج رابط https
+const isApp = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+// ---------- الفلاتر والبحث ----------
+q("#chips").innerHTML = FILTERS.map(([k, t]) =>
+  `<button class="chip${k === "all" ? " on" : ""}" data-k="${k}">${t}</button>`).join("");
+q("#chips").onclick = e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  filter = b.dataset.k;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
+  render();
+};
+q("#q").oninput = e => { query = e.target.value.trim().toLowerCase(); render(); };
+q("#sort").onchange = e => { sortBy = e.target.value; render(); };
+q("#refresh").onclick = () => { last = ""; load(); };
+
+// ---------- التنقل ----------
+// رابط المشاركة: #s=رمز-رمز  (رمز قصير لكل ملف أو مجلد)
+// الصفحات: #up الرفع، #/ الملفات (ومجلداتها)، #share المشاركة
+let shared = null, tab = "";
+const TITLES = {up: "رفع الملفات", files: "الملفات", share: "المشاركة"};
+function firstTab() {       // وين نبدأ لو الرابط ما فيه صفحة
+  if (LOCAL) return LOCAL.owner ? "share" : "files";    // الكمبيوتر: رمز QR أول شي
+  return token ? "up" : "files";
+}
+function readHash() {
+  const h = location.hash, m = h.match(/^#s=([a-z0-9-]+)/);
+  shared = m ? new Set(m[1].split("-").filter(Boolean)) : null;
+  if (h === "#up" || h === "#share") tab = h.slice(1);
+  else if (shared || h.startsWith("#/")) { tab = "files"; cur = shared ? "" : pathFromHash(); }
+  else tab = firstTab();
+}
+function route() {
+  const was = tab + "|" + cur + "|" + !!shared, wasTab = tab;
+  readHash();
+  if (was !== tab + "|" + cur + "|" + !!shared) { q("#q").value = ""; query = ""; }
+  document.querySelectorAll("[data-page]").forEach(e => e.classList.toggle("hidden", e.dataset.page !== tab));
+  document.body.classList.toggle("guest", !!shared);
+  q("#title").textContent = shared ? "ملفات مشاركة معك" : TITLES[tab];
+  for (const [id, t] of [["#navUp", "up"], ["#navFiles", "files"], ["#navShare", "share"]])
+    t === tab ? q(id).setAttribute("aria-current", "page") : q(id).removeAttribute("aria-current");
+  q("#navFiles").href = tab === "files" ? "#/" : hashOf(cur);
+  q("#note").classList.toggle("hidden", tab === "share");
+  if (tab === "up" && wasTab !== "up") { fillDest(); q("#dest").value = cur; if (q("#dest").value !== cur) q("#dest").value = ""; }
+  if (tab !== wasTab) scrollTo(0, 0);
+  render();
+}
+function open3(t) { location.hash = "#" + t; }
+function pathFromHash() {
+  const h = location.hash.replace(/^#\/?/, "");
+  try { return decodeURIComponent(h); } catch (e) { return ""; }
+}
+const hashOf = p => "#/" + enc(p).replace(/%2F/g, "/");
+function go(p) { location.hash = hashOf(p); }
+window.addEventListener("hashchange", route);
+
+function crumbs() {
+  if (shared) { q("#crumbs").innerHTML = "<b>🔗 الملفات المشاركة</b>"; return; }
+  const parts = cur ? cur.split("/") : [];
+  let h = parts.length ? `<a href="#/">🏠 الرئيسية</a>` : `<b>🏠 الرئيسية</b>`;
+  let acc = "";
+  parts.forEach((p, i) => {
+    acc = acc ? acc + "/" + p : p;
+    h += `<span class="sep">‹</span>`;
+    h += i === parts.length - 1 ? `<b dir="auto">${esc(p)}</b>` : `<a dir="auto" href="${esc(hashOf(acc))}">${esc(p)}</a>`;
+  });
+  q("#crumbs").innerHTML = h;
+}
+
+// ---------- البيانات ----------
+let localSig = "";
+async function load() {
+  try {
+    const r = await fetch(LOCAL ? localApi("/api/files", "&sig=" + (last ? localSig : "")) : "files.json?t=" + Date.now(),
+      {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if (LOCAL) {
+      clockOffset = d.now - Date.now() / 1000;
+      if (d.same) { render(); return; }
+      localSig = d.sig;
+    }
+    hours = d.auto === false ? Infinity : d.hours || 24;
+    const sig = JSON.stringify(d.files);
+    if (sig === last) { render(); return; }
+    last = sig; listed = d.files || []; dropGone();
+    q("#note").textContent = hours === Infinity ? "" :
+      "⏱ الملفات تنحذف تلقائيًا بعد " + hours + " ساعة من " + (LOCAL ? "وصولها للكمبيوتر." : "رفعها.");
+    render();
+  } catch (e) {
+    last = ""; lastHtml = ""; shHtml = "";
+    q("#list").innerHTML = `<div class="empty">${LOCAL
+      ? "انقطع الاتصال بالكمبيوتر. تأكد إن البرنامج شغّال."
+      : "ما قدرت أجيب قائمة الملفات. جرّب تحديث الصفحة بعد شوي."}</div>`;
+  }
+}
+
+// الملفات اللي حذفتها تختفي عندك على طول، قبل ما تتحدث الصفحة المنشورة
+const goneKey = f => f.path + "|" + f.added;
+let gone = new Set();
+try { gone = new Set(JSON.parse(stored("naql_gone") || "[]")); } catch (e) {}
+function dropGone() {
+  const now = new Set(listed.map(goneKey));
+  gone = new Set([...gone].filter(k => now.has(k)));
+  store("naql_gone", gone.size ? JSON.stringify([...gone]) : null);
+  files = listed.filter(f => !gone.has(goneKey(f)));
+  bigUrl.clear();
+  for (const f of listed) if (f.url && f.url.startsWith("https://github.com/")) bigUrl.set(f.path, f.url);
+  const ok = p => files.some(f => f.path === p || f.path.startsWith(p + "/"));
+  for (const p of [...sel.keys()]) if (!ok(p)) sel.delete(p);
+}
+
+const alive = () => files.filter(f => f.added + hours * 3600 > nowSec());
+
+function children(dir) {
+  const prefix = dir ? dir + "/" : "";
+  const dirs = new Map(), out = [];
+  for (const f of alive()) {
+    if (!f.path.startsWith(prefix)) continue;
+    const rest = f.path.slice(prefix.length);
+    const i = rest.indexOf("/");
+    if (i < 0) {
+      out.push({type: "file", name: rest, path: f.path, size: f.size, added: f.added});
+    } else {
+      const name = rest.slice(0, i);
+      const d = dirs.get(name) || {type: "dir", name, path: prefix + name, size: 0, count: 0, added: 0};
+      d.size += f.size; d.count++; d.added = Math.max(d.added, f.added);
+      dirs.set(name, d);
+    }
+  }
+  return [...dirs.values(), ...out];
+}
+
+function pathId(p) {     // رمز ثابت من مسار الملف
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (const ch of new TextEncoder().encode(p.normalize("NFC"))) {
+    a = Math.imul(a ^ ch, 2654435761); b = Math.imul(b ^ ch, 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+}
+function sharedItems() {
+  const out = [], walk = dir => {
+    for (const it of children(dir)) {
+      if (shared.has(pathId(it.path))) out.push(it);
+      else if (it.type === "dir") walk(it.path);
+    }
+  };
+  walk(""); return out;
+}
+const current = () => shared ? sharedItems() : children(cur);
+
+function visible() {
+  let items = current().filter(it => {
+    if (query && !it.name.toLowerCase().includes(query)) return false;
+    if (filter === "all") return true;
+    if (it.type === "dir") return false;
+    return kind(it) === filter;
+  });
+  const cmp = {
+    new: (a, b) => b.added - a.added,
+    old: (a, b) => a.added - b.added,
+    name: (a, b) => a.name.localeCompare(b.name, "ar", {numeric: true}),
+    big: (a, b) => b.size - a.size
+  }[sortBy];
+  return items.sort((a, b) => (a.type === "dir") !== (b.type === "dir") ? (a.type === "dir" ? -1 : 1) : cmp(a, b));
+}
+
+function thumb(it) {
+  const k = kind(it);
+  if (k === "dir") return `<div class="thumb t-dir">📁</div>`;
+  if (k === "img" && WEB_IMG.includes(ext(it.name)) && it.size < 25 * 1024 * 1024)
+    return `<div class="thumb t-img"><img loading="lazy" alt="" src="${esc(fileUrl(it.path))}"></div>`;
+  return `<div class="thumb t-${k}">${esc((ext(it.name) || "?").slice(0, 4).toUpperCase())}</div>`;
+}
+
+// ---------- طريقة العرض ----------
+const TILE = {1: "76px", 2: "105px", 3: "150px", 4: "240px", 5: "100%"};
+let view = stored("naql_view") || "grid";
+let tileSize = +stored("naql_size") || 3;
+const isMedia = it => it.type === "file" && (
+  (kind(it) === "img" && WEB_IMG.includes(ext(it.name))) ||
+  (kind(it) === "vid" && ["mp4", "webm", "m4v", "mov"].includes(ext(it.name))));
+
+function applyView() {
+  document.querySelectorAll("#viewSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+  q("#sizer").classList.toggle("hidden", view !== "grid");
+  q("#tileSize").value = tileSize;
+  const L = q("#list");
+  L.classList.toggle("grid", view === "grid");
+  L.classList.toggle("big", view === "grid" && tileSize === 5);
+  L.style.setProperty("--tile", TILE[tileSize]);
+}
+q("#viewSeg").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  view = b.dataset.v; store("naql_view", view); applyView(); render();
+};
+q("#tileSize").oninput = e => {
+  tileSize = +e.target.value; store("naql_size", String(tileSize)); applyView(); render();
+};
+
+function tile(it, i) {
+  const on = sel.has(it.path), k = kind(it), url = esc(fileUrl(it.path));
+  let body;
+  if (k === "dir") body = `<div class="ph t-dir">📁<small>${it.count} ملف</small></div>`;
+  else if (k === "img" && WEB_IMG.includes(ext(it.name)) && it.size < 25 * 1024 * 1024)
+    body = `<img loading="lazy" alt="" src="${url}">`;
+  else if (isMedia(it))
+    body = `<video preload="metadata" muted playsinline src="${url}#t=0.1"></video><div class="play">▶</div>`;
+  else body = `<div class="ph t-${k}">${esc((ext(it.name) || "?").slice(0, 4).toUpperCase())}</div>`;
+  const sub = it.type === "dir" ? size(it.size) : size(it.size) + dot(expiry(it.added));
+  return `<div class="tile${on ? " sel" : ""}" data-i="${i}">
+    <input type="checkbox"${on ? " checked" : ""} aria-label="تحديد">
+    ${body}
+    <div class="cap" dir="auto">${esc(it.name)}<span>${sub}</span></div></div>`;
+}
+
+function row(it, i) {
+  const on = sel.has(it.path);
+  const meta = it.type === "dir"
+    ? `${it.count} ملف · ${size(it.size)}`
+    : size(it.size) + (expiry(it.added) && ` · <span class="exp">${expiry(it.added)}</span>`);
+  const dl = it.type === "file"
+    ? `<a class="btn ghost small" href="${esc(dlUrl(it.path))}" download="${esc(it.name)}" aria-label="تنزيل">⬇</a>` : "";
+  return `<div class="row${on ? " sel" : ""}" data-i="${i}">
+    <input type="checkbox"${on ? " checked" : ""} aria-label="تحديد">
+    ${thumb(it)}
+    <div class="info"><div class="nm" dir="auto">${esc(it.name)}</div><div class="meta">${meta}</div></div>
+    <div class="ra"><button class="btn ghost small danger own del" aria-label="حذف">🗑</button>
+    <button class="btn ghost small shr" aria-label="مشاركة الرابط">🔗</button>
+    ${dl}</div></div>`;
+}
+
+let shown = [], lastHtml = "";
+function render() {
+  const n = alive().length;
+  q("#navFilesN").textContent = n > 999 ? "+999" : n; q("#navFilesN").classList.toggle("hidden", !n);
+  if (tab === "up") fillDest();
+  if (tab === "share") renderShare();
+  if (cur && !children(cur).length && files.length) { if (tab === "files") { go(""); return; } cur = ""; }
+  crumbs();
+  shown = visible();
+  sharedCard();
+  q("#count").textContent = shown.length;
+  const html = !shown.length
+    ? `<div class="empty">${shared && !current().length ? "الملفات المشاركة مو موجودة. يمكن انحذفت بعد 24 ساعة، أو توها انرفعت وبتظهر هنا خلال دقيقتين." : current().length ? "ما في نتائج تطابق البحث أو الفلتر." : "ما في ملفات حاليًا."}</div>`
+    : shown.map(view === "grid" ? tile : row).join("");
+  // ما نعيد الرسم إلا لو تغيّر شي، عشان الصور والفيديوهات ما تعيد التحميل
+  if (html !== lastHtml) { q("#list").innerHTML = html; lastHtml = html; }
+  const all = shown.length && shown.every(it => sel.has(it.path));
+  q("#all").checked = !!all;
+  q("#all").indeterminate = !all && shown.some(it => sel.has(it.path));
+  updateBar();
+}
+
+// ---------- المشاركة برابط ----------
+function sharedCard() {
+  q("#sharedCard").classList.toggle("hidden", !shared);
+  if (!shared) return;
+  const its = sharedItems(), n = its.reduce((t, i) => t + (i.count || 1), 0);
+  q("#sharedText").textContent = !n ? "" :
+    `${n} ملف · ${size(its.reduce((t, i) => t + i.size, 0))}${dot(expiry(Math.min(...its.map(i => i.added))))}`;
+  q("#sharedDl").classList.toggle("hidden", !n);
+  q("#sharedDl").textContent = isPhone ? "💾 حفظ الكل في التلفون" : "⬇ تنزيل الكل";
+}
+q("#sharedDl").onclick = () => {
+  if (busy) return;
+  sel.clear(); sharedItems().forEach(it => toggleSel(it, true)); render();
+  q("#dlSel").click();
+};
+q("#sharedAll").onclick = () => go("");
+
+let toastT = 0;
+function toast(t, ms = 3500) {
+  const e = q("#toast"); e.textContent = t; e.classList.remove("hidden");
+  clearTimeout(toastT); toastT = setTimeout(() => e.classList.add("hidden"), ms);
+}
+const pageBase = () => LOCAL ? LOCAL.pub || LOCAL.lan : location.origin + location.pathname;
+const linkFor = paths => pageBase() + "#s=" + paths.map(pathId).join("-");
+async function copyLink(url) {
+  try { await navigator.clipboard.writeText(url); toast(LOCAL && !LOCAL.pub ? "✓ تم نسخ الرابط. يشتغل على نفس الواي فاي بس" : "✓ تم نسخ الرابط، الصقه وين ما تبغى"); }
+  catch (e) { prompt("انسخ الرابط:", url); }
+}
+// صفحة المشاركة: كل الملفات، أو اللي في shareSet
+let shareAll = true, shHtml = "", shLink = "", shName = "", qrFor = "";
+const shareSet = new Map();      // path -> {name, seen}
+function shareItems(list) {      // [{path,name}] يفتح صفحة المشاركة وهي محددة
+  if (!list.length) return;
+  shareAll = false; shareSet.clear();
+  for (const i of list) shareSet.set(i.path, {name: i.name, seen: false});
+  if (vOpen) {                   // من العارض: نبدّل خطوته في سجل المتصفح بصفحة المشاركة
+    vOpen = false; clearViewer();
+    history.replaceState(null, "", "#share"); route();
+  } else if (tab === "share") render(); else open3("share");
+}
+q("#shareSel").onclick = () => shareItems([...sel].map(([path, v]) => ({path, name: v.name})));
+q("#vShare").onclick = () => { if (vItems[vIdx]) shareItems([vItems[vIdx]]); };
+
+function everything() {          // كل المجلدات والملفات بالترتيب
+  const out = [], walk = (dir, depth) => {
+    const its = children(dir).sort((a, b) => a.type !== b.type ? (a.type === "dir" ? -1 : 1) : b.added - a.added);
+    for (const it of its) { out.push({...it, depth}); if (it.type === "dir") walk(it.path, depth + 1); }
+  };
+  walk("", 0); return out;
+}
+function renderShare() {
+  const all = everything(), byPath = new Map(all.map(i => [i.path, i]));
+  for (const [p, v] of [...shareSet]) {        // اللي انحذف نشيله، واللي توّه انرفع وما ظهر نخليه
+    if (byPath.has(p)) v.seen = true; else if (v.seen) shareSet.delete(p);
+  }
+  const picked = [...shareSet.keys()], none = !shareAll && !picked.length;
+  document.querySelectorAll("#shMode button").forEach(b => b.classList.toggle("on", (b.dataset.m === "all") === shareAll));
+  q("#shPick").classList.toggle("hidden", shareAll);
+  q("#shBox").classList.toggle("hidden", none); q("#shEmpty").classList.toggle("hidden", !none);
+  if (!none) {
+    shLink = shareAll ? pageBase() : linkFor(picked);
+    shName = shareAll ? "نقل الملفات" : picked.length === 1 ? shareSet.get(picked[0]).name : picked.length + " ملفات";
+    q("#shTitle").textContent = shareAll ? "رابط كل الملفات" : picked.length === 1 ? shName : "رابط " + shName;
+    const known = picked.map(p => byPath.get(p)).filter(Boolean);
+    const until = shareAll || !known.length ? "" : expiry(Math.min(...known.map(i => i.added)));
+    q("#shNote").textContent = (LOCAL
+      ? LOCAL.pub ? "🌐 يشتغل من أي شبكة طول ما البرنامج مفتوح." : "يشتغل على نفس شبكة الواي فاي طول ما البرنامج مفتوح."
+      : "يشتغل من أي شبكة، حتى والكمبيوتر طافي.") + (until ? " " + until + "." : "")
+      + (known.length < picked.length ? " الملف توّه انرفع، وبيظهر للمستلم خلال دقايق." : "");
+    q("#shUrl").textContent = shLink;
+    q("#shWa").href = "https://wa.me/?text=" + enc(shName + "\n" + shLink);
+    drawQR(shLink);
+  }
+  if (shareAll) return;
+  const want = q("#shQ").value.trim().toLowerCase();
+  const rows = all.filter(i => !want || i.name.toLowerCase().includes(want));
+  const html = rows.length ? rows.slice(0, 400).map(i => {
+    const up = i.path.includes("/") ? i.path.slice(0, i.path.lastIndexOf("/")) : "";
+    const inside = picked.some(p => i.path.startsWith(p + "/"));       // مجلده محدد أصلًا
+    return `<label class="row" style="padding-inline-start:${want ? 4 : 4 + Math.min(i.depth, 4) * 18}px">
+      <input type="checkbox" data-p="${esc(i.path)}"${shareSet.has(i.path) || inside ? " checked" : ""}${inside ? " disabled" : ""}>
+      ${thumb(i)}<div class="info"><div class="nm" dir="auto">${esc(i.name)}</div>
+      <div class="meta">${i.type === "dir" ? i.count + " ملف · " : ""}${size(i.size)}${want && up ? " · " + esc(up) : ""}</div></div></label>`;
+  }).join("") + (rows.length > 400 ? `<div class="empty">فيه ملفات أكثر، ابحث بالاسم.</div>` : "")
+    : `<div class="empty">${all.length ? "ما في نتائج." : "ما في ملفات حاليًا."}</div>`;
+  if (html !== shHtml) { const L = q("#shList"), y = L.scrollTop; L.innerHTML = html; L.scrollTop = y; shHtml = html; }
+}
+async function drawQR(url) {
+  if (qrFor === url) return;
+  qrFor = url;
+  const box = q("#qr"); box.style.display = "";
+  try {
+    if (!window.QRCode) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");
+    if (qrFor !== url) return;
+    box.innerHTML = "";
+    new QRCode(box, {text: url, width: 400, height: 400, correctLevel: QRCode.CorrectLevel[url.length > 150 ? "L" : "M"]});
+  } catch (e) { box.innerHTML = ""; box.style.display = "none"; if (qrFor === url) qrFor = ""; }
+}
+q("#shMode").onclick = e => { const b = e.target.closest("button"); if (b) { shareAll = b.dataset.m === "all"; render(); } };
+q("#shQ").oninput = () => render();
+q("#shList").onchange = e => {
+  const p = e.target.dataset.p; if (!p) return;
+  if (e.target.checked) {
+    for (const k of [...shareSet.keys()]) if (k.startsWith(p + "/")) shareSet.delete(k);   // المجلد يشمل اللي داخله
+    shareSet.set(p, {name: p.split("/").pop(), seen: true});
+  } else shareSet.delete(p);
+  render();
+};
+q("#shSend").classList.toggle("hidden", !(isPhone && navigator.share));
+q("#shCopy").classList.toggle("ghost", !!(isPhone && navigator.share));
+q("#shSend").onclick = async () => {
+  try { await navigator.share({title: shName, url: shLink}); }
+  catch (e) { if (e.name !== "AbortError") copyLink(shLink); }
+};
+q("#shCopy").onclick = () => copyLink(shLink);
+
+function toggleSel(it, on) {
+  if (on) sel.set(it.path, {type: it.type, size: it.size, name: it.name});
+  else sel.delete(it.path);
+}
+
+q("#list").addEventListener("click", e => {
+  const el = e.target.closest(".row, .tile"); if (!el) return;
+  const it = shown[+el.dataset.i]; if (!it) return;
+  if (e.target.matches("input[type=checkbox]")) { toggleSel(it, e.target.checked); render(); return; }
+  if (e.target.closest(".shr")) { shareItems([it]); return; }
+  if (e.target.closest(".del")) { removeItems([it]); return; }
+  if (e.target.closest("a")) {
+    if (iosShare) { e.preventDefault(); saveToPhone([[it.path, it.name]]); }
+    return;
+  }
+  if (el.classList.contains("row") && !e.target.closest(".info")) return;
+  if (it.type === "dir") go(it.path);
+  else openViewer(it);
+});
+
+// ---------- العارض بملء الشاشة ----------
+let vItems = [], vIdx = 0, vOpen = false;
+function openViewer(it) {
+  vItems = shown.filter(i => i.type === "file");
+  vIdx = Math.max(0, vItems.indexOf(it));
+  vOpen = true;
+  history.pushState({naqlViewer: 1}, "");
+  q("#viewer").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  showV();
+}
+function clearViewer() {
+  q("#vMedia").innerHTML = "";
+  q("#viewer").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+function hideViewer() {
+  if (!vOpen) return;
+  vOpen = false; clearViewer(); render();
+}
+// بطاقة للملفات اللي ما لها معاينة، أو معها مشغّل صوت
+function viewCard(it, note, extra) {
+  const c = document.createElement("div"); c.className = "v-card";
+  c.innerHTML = `<div class="thumb t-${kind(it)}">${esc((ext(it.name) || "?").slice(0, 4).toUpperCase())}</div>
+    <p dir="auto"><b>${esc(it.name)}</b></p>${note ? `<p class="m">${note}</p>` : ""}`;
+  if (extra) c.appendChild(extra);
+  return c;
+}
+function preview(it) {
+  const e = ext(it.name), k = kind(it), url = fileUrl(it.path), mk = t => document.createElement(t);
+  const fail = m => { if (m.isConnected) m.replaceWith(viewCard(it, "المتصفح ما يقدر يعرضه. نزّله وافتحه من جهازك.")); };
+  if (k === "img" && WEB_IMG.includes(e)) {
+    const m = mk("img"); m.alt = it.name; m.onerror = () => fail(m); m.src = url; return m;
+  }
+  if (k === "vid") {
+    const m = mk("video"); m.controls = m.playsInline = m.autoplay = true; m.onerror = () => fail(m); m.src = url; return m;
+  }
+  if (k === "aud") {
+    const m = mk("audio"); m.controls = m.autoplay = true; m.src = url;
+    const c = viewCard(it, "", m); m.onerror = () => fail(c); return c;
+  }
+  if (e === "pdf") {
+    if (!isPhone && navigator.pdfViewerEnabled !== false && !bigUrl.has(it.path)) {
+      const m = mk("iframe"); m.title = it.name; m.src = url; return m;
+    }
+    if (isIOS && isApp) return viewCard(it, "احفظه عشان تفتحه.");      // ما في زر رجوع داخل التطبيق
+    const a = mk("a"); a.className = "v-btn on"; a.textContent = "فتح الملف"; a.href = url; a.target = "_blank"; a.rel = "noopener";
+    return viewCard(it, "", a);
+  }
+  if (["txt", "csv", "md", "json"].includes(e) && it.size < 512 * 1024 && !bigUrl.has(it.path)) {
+    const m = mk("pre"); m.className = "v-text"; m.dir = "auto"; m.textContent = "جاري الفتح…";
+    fetch(url).then(r => r.ok ? r.text() : Promise.reject()).then(t => { m.textContent = t; }, () => fail(m));
+    return m;
+  }
+  return viewCard(it, "ما له معاينة هنا. نزّله وافتحه من جهازك.");
+}
+window.addEventListener("popstate", hideViewer);
+function closeViewer() { if (vOpen) history.back(); }
+
+function showV() {
+  const it = vItems[vIdx]; if (!it) return closeViewer();
+  const box = q("#vMedia"); box.innerHTML = "";
+  box.appendChild(preview(it));
+  q("#vName").textContent = it.name;
+  q("#vCount").textContent = `${vIdx + 1} / ${vItems.length}`;
+  q("#vSize").textContent = size(it.size) + dot(expiry(it.added));
+  const dl = q("#vDl"); dl.href = dlUrl(it.path); dl.download = it.name;
+  const on = sel.has(it.path), sb = q("#vSel");
+  sb.textContent = on ? "☑ محدد" : "☐ تحديد"; sb.classList.toggle("on", on);
+  q("#vPrev").disabled = vIdx === 0;
+  q("#vNext").disabled = vIdx === vItems.length - 1;
+  // نجهّز الصورة اللي بعدها عشان التنقل يكون سريع
+  const nx = vItems[vIdx + 1];
+  if (nx && kind(nx) === "img" && WEB_IMG.includes(ext(nx.name)) && nx.size < 25 * 1024 * 1024) new Image().src = fileUrl(nx.path);
+}
+function stepV(d) {
+  const n = vIdx + d;
+  if (n < 0 || n >= vItems.length) return;
+  vIdx = n; showV();
+}
+q("#vDl").addEventListener("click", e => {
+  const it = vItems[vIdx];
+  if (iosShare && it) { e.preventDefault(); saveToPhone([[it.path, it.name]]); }
+});
+q("#vClose").onclick = closeViewer;
+q("#vPrev").onclick = () => stepV(-1);
+q("#vNext").onclick = () => stepV(1);
+q("#vSel").onclick = () => { const it = vItems[vIdx]; toggleSel(it, !sel.has(it.path)); showV(); updateBar(); };
+q("#vStage").addEventListener("click", e => { if (e.target.id === "vStage") closeViewer(); });
+document.addEventListener("keydown", e => {
+  if (!vOpen || !q("#saver").classList.contains("hidden")) return;
+  if (e.key === "Escape") closeViewer();
+  else if (e.key === "ArrowLeft") stepV(1);    // الصفحة من اليمين لليسار
+  else if (e.key === "ArrowRight") stepV(-1);
+});
+let tx = null, ty = 0;
+q("#vStage").addEventListener("touchstart", e => {
+  if (e.touches.length === 1 && !e.target.closest(".v-text, audio")) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null;
+}, {passive: true});
+q("#vStage").addEventListener("touchend", e => {
+  if (tx == null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  tx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepV(dx < 0 ? 1 : -1);
+  else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeViewer();   // سحب لتحت = إغلاق
+}, {passive: true});
+
+q("#all").onchange = e => {
+  for (const it of shown) toggleSel(it, e.target.checked);
+  render();
+};
+
+// ---------- التنزيل ----------
+let busy = false;
+function updateBar() {
+  const n = tab === "files" ? sel.size : 0;      // شريط التحديد لصفحة الملفات بس
+  q("#bar").classList.toggle("hidden", !n);
+  document.body.classList.toggle("has-bar", !!n);
+  if (!n || busy) return;
+  let total = 0, f = 0, d = 0;
+  sel.forEach(v => { total += v.size; v.type === "dir" ? d++ : f++; });
+  const parts = [];
+  if (f) parts.push(f + " ملف");
+  if (d) parts.push(d + " مجلد");
+  q("#barTxt").innerHTML = `محدد: <b>${parts.join(" و ")}</b> · ${size(total)}`;
+  const one = n === 1 && f === 1;
+  q("#dlSel").textContent = isPhone ? "💾 حفظ في التلفون" : one ? "⬇ تنزيل" : "⬇ تنزيل المحدد (ZIP)";
+  q("#zipSel").classList.toggle("hidden", !isPhone || one);
+}
+q("#clearSel").onclick = () => { if (!busy) { sel.clear(); render(); } };
+
+function saveBlob(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 60000);
+}
+
+// ---------- الحفظ في التلفون ----------
+// آيفون: نجهّز الملفات ونفتح قائمة المشاركة، ومنها «حفظ الصورة» أو «حفظ في الملفات».
+// أندرويد: كل ملف ينزل لحاله في التنزيلات.
+const SHARE_MAX = 400 * 1024 * 1024;     // أكثر من كذا ممكن يعلّق التلفون
+const MIME = {jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", gif: "image/gif", webp: "image/webp",
+  heic: "image/heic", heif: "image/heif", mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime",
+  mp3: "audio/mpeg", m4a: "audio/mp4", wav: "audio/wav", pdf: "application/pdf", txt: "text/plain", zip: "application/zip"};
+let svJob = 0, svFiles = null;
+function svShow(title, text, pct) {
+  q("#saver").classList.remove("hidden");
+  q("#svTitle").textContent = title; q("#svText").textContent = text;
+  q("#svProg").classList.toggle("hidden", pct == null);
+  if (pct != null) q("#svProg i").style.width = pct + "%";
+  q("#svYes").classList.toggle("hidden", !svFiles);
+}
+function svClose() { svJob++; svFiles = null; q("#saver").classList.add("hidden"); }
+q("#svNo").onclick = svClose;
+async function svShare() {
+  if (!svFiles) return;
+  try { await navigator.share({files: svFiles}); svClose(); }
+  catch (e) {
+    if (e.name === "AbortError") return svClose();          // المستخدم سكّر القائمة
+    if (e.name !== "NotAllowedError") svShow("ما قدرت أحفظ", e.message, null);
+  }
+}
+q("#svYes").onclick = svShare;
+
+async function shareFiles(fs) {
+  if (!navigator.canShare || !navigator.canShare({files: fs})) {
+    svClose();
+    for (const f of fs) { saveBlob(f, f.name); await sleep(500); }
+    return;
+  }
+  svFiles = fs;
+  svShow(fs.length === 1 ? "الملف جاهز" : fs.length + " ملفات جاهزة",
+    "اضغط «حفظ»، وبعدين اختار «حفظ الصورة» أو «حفظ في الملفات».", null);
+  svShare();      // لو المتصفح يبغى ضغطة جديدة، زر «حفظ» موجود
+}
+
+async function directDownload(list) {
+  for (const [p, name] of list) {
+    const a = document.createElement("a");
+    a.href = dlUrl(p); a.download = name.split("/").pop();
+    document.body.appendChild(a); a.click(); a.remove();
+    await sleep(bigUrl.has(p) ? 1500 : 700);
+  }
+}
+async function saveToPhone(list) {
+  if (!iosShare) return directDownload(list);
+  // الملفات الكبيرة ينزّلها المتصفح بنفسه، لأن تجهيزها في ذاكرة التلفون يعلّقه
+  const sizes = new Map(files.map(f => [f.path, f.size]));
+  const heavy = ([p]) => bigUrl.has(p) || (LOCAL && (sizes.get(p) || 0) > 200 * 1024 * 1024);
+  const large = list.filter(heavy);
+  list = list.filter(x => !heavy(x));
+  if (large.length) {
+    toast("الملف الكبير بينزل من المتصفح. تحصله في «التنزيلات»", 6000);
+    await directDownload(large);
+    if (!list.length) return;
+  }
+  const info = new Map(files.map(f => [f.path, f.size]));
+  const total = list.reduce((t, [p]) => t + (info.get(p) || 0), 0);
+  if (total > SHARE_MAX) {
+    alert("حجم الملفات المحددة " + size(total) + ". حدد أقل من " + size(SHARE_MAX) + " في كل مرة.");
+    return;
+  }
+  svFiles = null; const job = ++svJob, out = []; let done = 0;
+  svShow("أجهّز الملفات…", "", 0);
+  try {
+    for (let i = 0; i < list.length; i++) {
+      const [p, name] = list[i];
+      const r = await fetch(fileUrl(p));
+      if (!r.ok) throw new Error(name + " ما عاد موجود");
+      const chunks = [], rd = r.body.getReader();
+      for (;;) {
+        const c = await rd.read();
+        if (job !== svJob) { rd.cancel(); return; }
+        if (c.done) break;
+        chunks.push(c.value); done += c.value.length;
+        svShow("أجهّز الملفات…", `${i + 1} من ${list.length} · ${size(done)} من ${size(total)}`,
+          total ? Math.min(100, done / total * 100) : 100);
+      }
+      const base = name.split("/").pop();
+      out.push(new File(chunks, base, {type: MIME[ext(base)] || r.headers.get("content-type") || "application/octet-stream"}));
+    }
+    await shareFiles(out);
+  } catch (e) {
+    if (job === svJob) { svFiles = null; svShow("ما قدرت أجهّز الملفات", e.message, null); }
+  }
+}
+
+q("#dlSel").onclick = async () => {
+  if (busy || !sel.size) return;
+  const [[p0, v0]] = [...sel];
+  if (isIOS && !iosShare && (sel.size > 1 || v0.type === "dir")) return zipSelected();
+  if (isPhone) {
+    const list = pickedList();
+    if (list.length) await saveToPhone(list); else alert("الملفات المحددة انحذفت.");
+    return;
+  }
+  if (sel.size === 1 && v0.type === "file") {
+    const a = document.createElement("a");
+    a.href = dlUrl(p0); a.download = v0.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    return;
+  }
+  zipSelected();
+};
+q("#zipSel").onclick = () => zipSelected();
+
+function pickedList() {
+  // نجمع الملفات المطلوبة مع أسمائها داخل ملف ZIP
+  const used = new Set(), list = [];
+  const uniq = name => {
+    const dot = name.lastIndexOf("."), stem = dot > 0 ? name.slice(0, dot) : name, ex = dot > 0 ? name.slice(dot) : "";
+    let c = name, i = 1;
+    while (used.has(c.toLowerCase())) c = `${stem} (${i++})${ex}`;
+    used.add(c.toLowerCase()); return c;
+  };
+  for (const [p, v] of sel) {
+    if (v.type === "file") { if (alive().some(f => f.path === p)) list.push([p, uniq(v.name)]); continue; }
+    const top = uniq(v.name);
+    for (const f of alive()) if (f.path.startsWith(p + "/")) list.push([f.path, top + "/" + f.path.slice(p.length + 1)]);
+  }
+  return list;
+}
+
+async function zipSelected() {
+  if (busy) return;
+  if (LOCAL) {      // الكمبيوتر يجهّز ملف ZIP بنفسه، فما في حد للحجم
+    const f = document.createElement("form"), i = document.createElement("input");
+    f.method = "POST"; f.action = localApi("/api/zip"); f.className = "hidden";
+    i.name = "items"; i.value = JSON.stringify([...sel.keys()]);
+    f.append(i); document.body.append(f); f.submit(); f.remove();
+    toast("جاري التجهيز، التنزيل بيبدأ الحين…");
+    return;
+  }
+  let list = pickedList();
+  if (!list.length) { alert("الملفات المحددة انحذفت."); return; }
+  const large = list.filter(([p]) => bigUrl.has(p));
+  if (large.length) {       // الملفات الكبيرة تنزل لحالها، والباقي في ZIP
+    toast("الملفات الكبيرة بتنزل لحالها بدون ZIP", 6000);
+    await directDownload(large);
+    list = list.filter(([p]) => !bigUrl.has(p));
+    if (!list.length) return;
+  }
+
+  busy = true;
+  const btn = q("#dlSel"), txt = q("#barTxt");
+  btn.disabled = true;
+  try {
+    if (!window.JSZip) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");
+    const zip = new JSZip();
+    for (let i = 0; i < list.length; i++) {
+      const [p, arc] = list[i];
+      txt.textContent = `جاري تحميل ${i + 1} من ${list.length}…`;
+      const r = await fetch(fileUrl(p));
+      if (!r.ok) continue;
+      zip.file(arc, await r.arrayBuffer(), {binary: true});
+    }
+    const blob = await zip.generateAsync({type: "blob", compression: "STORE", streamFiles: true},
+      m => { txt.textContent = `جاري تجهيز ملف ZIP… ${Math.round(m.percent)}%`; });
+    const d = new Date(), pad = n => String(n).padStart(2, "0");
+    const zipName = `files-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.zip`;
+    if (isIOS) await shareFiles([new File([blob], zipName, {type: "application/zip"})]);
+    else saveBlob(blob, zipName);
+  } catch (e) {
+    alert("صار خطأ أثناء التنزيل: " + e.message);
+  } finally {
+    busy = false; btn.disabled = false; updateBar();
+  }
+};
+
+// ---------- الرفع (للمالك) ----------
+const TOKEN_KEY = "naql_token";
+function repoInfo() {
+  if (CONFIG.repo) { const [owner, repo] = CONFIG.repo.split("/"); return {owner, repo}; }
+  const h = location.hostname;
+  if (!h.endsWith(".github.io")) return null;
+  const owner = h.split(".")[0];
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  return {owner, repo: seg && !seg.includes(".") ? seg : h};
+}
+const REPO = repoInfo();
+let token = stored(TOKEN_KEY);
+
+async function gh(method, path, body) {
+  const r = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}${path}`, {
+    method,
+    headers: Object.assign({
+      Authorization: "Bearer " + token,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    }, body ? {"Content-Type": "application/json"} : {}),
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok) {
+    let m = ""; try { m = (await r.json()).message; } catch (e) {}
+    const err = new Error(m || ("HTTP " + r.status)); err.status = r.status; throw err;
+  }
+  return r.status === 204 ? null : r.json();
+}
+
+function showUpload() {
+  const ok = !!LOCAL || (!!token && !!REPO);
+  q("#upLocked").classList.toggle("hidden", ok);
+  q("#upOpen").classList.toggle("hidden", !ok);
+  q("#keyLinks").classList.toggle("hidden", !ok || !!LOCAL);
+  document.body.classList.toggle("owner", LOCAL ? !!LOCAL.owner : ok);     // يظهر أزرار الحذف
+}
+q("#showToken").onclick = () => {
+  if (!REPO) {
+    q("#tokenBox").classList.remove("hidden");
+    q("#tokenMsg").className = "msg err";
+    q("#tokenMsg").textContent = "ما عرفت اسم المستودع. اكتبه في CONFIG داخل index.html.";
+    return;
+  }
+  q("#tokenBox").classList.remove("hidden"); q("#showToken").classList.add("hidden"); q("#token").focus();
+};
+q("#saveToken").onclick = async () => {
+  const t = q("#token").value.trim(), m = q("#tokenMsg");
+  if (!t) return;
+  token = t; m.className = "msg"; m.textContent = "جاري التحقق…";
+  try {
+    const info = await gh("GET", "");
+    if (info.permissions && info.permissions.push === false) throw new Error("المفتاح ما عنده صلاحية الكتابة على المستودع.");
+    store(TOKEN_KEY, t); q("#token").value = ""; m.textContent = "";
+    showUpload();
+  } catch (e) {
+    token = "";
+    m.className = "msg err";
+    m.textContent = e.status === 401 ? "المفتاح غير صحيح أو منتهي." :
+      e.status === 404 ? "المفتاح ما يوصل لهذا المستودع. تأكد إنك اخترته لما سويت المفتاح." : "خطأ: " + e.message;
+  }
+};
+q("#copyKey").classList.toggle("hidden", !isPhone || isApp);
+q("#copyKey").onclick = async () => {
+  try { await navigator.clipboard.writeText(token); q("#copyKey").textContent = "✓ تم النسخ. الصقه في التطبيق"; }
+  catch (e) { q("#copyKey").textContent = "ما قدرت أنسخ المفتاح"; }
+};
+q("#forget").onclick = () => { token = ""; store(TOKEN_KEY, null); showUpload(); };
+
+function fillDest() {         // قائمة المجلدات في صفحة الرفع
+  const d = q("#dest"), dirs = everything().filter(i => i.type === "dir").map(i => i.path);
+  const html = `<option value="">🏠 الرئيسية</option>` + dirs.map(p => `<option value="${esc(p)}">📁 ${esc(p.split("/").join(" ‹ "))}</option>`).join("");
+  if (d.dataset.h === html) return;
+  const v = d.value; d.dataset.h = html; d.innerHTML = html;
+  d.value = dirs.includes(v) ? v : "";
+}
+const uploadDir = () => [q("#dest").value, cleanName(q("#newDir").value)].filter(Boolean).join("/");
+function uploadsReady(up, dir) {
+  q("#upShare").onclick = () => shareItems(up);
+  q("#upView").onclick = () => go(files.some(f => f.path.startsWith(dir + "/")) ? dir : "");
+  q("#upDone").classList.remove("hidden");
+}
+
+function cleanName(s) {
+  s = String(s || "").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").trim().replace(/^\.+/, "");
+  return s;
+}
+function toBase64(file) {
+  return new Promise((ok, fail) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(",")[1] || "");
+    r.onerror = () => fail(r.error);
+    r.readAsDataURL(file);
+  });
+}
+function postBlob(b64, onProgress) {
+  return new Promise((ok, fail) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/git/blobs`);
+    x.setRequestHeader("Authorization", "Bearer " + token);
+    x.setRequestHeader("Accept", "application/vnd.github+json");
+    x.setRequestHeader("Content-Type", "application/json");
+    x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+    x.onload = () => {
+      if (x.status === 201) return ok(JSON.parse(x.responseText).sha);
+      let m = ""; try { m = JSON.parse(x.responseText).message; } catch (e) {}
+      const err = new Error(m || "HTTP " + x.status); err.status = x.status; fail(err);
+    };
+    x.onerror = () => fail(new Error("انقطع الاتصال"));
+    x.send(JSON.stringify({content: b64, encoding: "base64"}));
+  });
+}
+
+// make(رقم شجرة الملفات) يرجّع التغييرات، أو null لو ما في شي يتغيّر
+async function pushChange(message, make) {
+  const branch = CONFIG.branch;
+  for (let attempt = 0; ; attempt++) {
+    const ref = await gh("GET", `/git/ref/heads/${branch}?t=${Date.now()}`);
+    const head = ref.object.sha;
+    const c = await gh("GET", `/git/commits/${head}`);
+    const changes = await make(c.tree.sha);
+    if (!changes) return;
+    const tree = await gh("POST", "/git/trees", {base_tree: c.tree.sha, tree: changes});
+    const nc = await gh("POST", "/git/commits", {message, tree: tree.sha, parents: [head]});
+    try { await gh("PATCH", `/git/refs/heads/${branch}`, {sha: nc.sha, force: false}); return; }
+    catch (e) { if (attempt >= 4) throw e; await sleep(1500 + attempt * 1000); }
+  }
+}
+const commit = entries => pushChange(`رفع ${entries.length} ملف`,
+  () => entries.map(e => Object.assign({path: e.path, mode: "100644", type: "blob"},
+    e.sha ? {sha: e.sha} : {content: e.content})));
+
+// ---------- الحذف اليدوي (للمالك) ----------
+let deleting = false;
+async function removeItems(items) {     // [{type,path,name}]
+  if (deleting || !(LOCAL ? LOCAL.owner : token) || !items.length) return;
+  const under = p => files.filter(f => f.path === p || f.path.startsWith(p + "/"));
+  const victims = [...new Set(items.flatMap(i => under(i.path)))];
+  if (!victims.length) return;
+  const what = items.length > 1 ? `${victims.length} ملف`
+    : items[0].type === "dir" ? `المجلد «${items[0].name}» وكل اللي داخله (${victims.length} ملف)` : `«${items[0].name}»`;
+  const own = LOCAL && hours === Infinity ? "\nهذا مجلدك الأصلي، والملفات بتنحذف من الكمبيوتر نفسه." : "";
+  if (!confirm(`تبغى تحذف ${what}؟${own}\nما تقدر ترجّعه بعد الحذف.`)) return;
+  deleting = true; toast("جاري الحذف…", 60000);
+  try {
+    if (LOCAL) {
+      const r = await fetch(localApi("/api/delete", "&o=" + enc(LOCAL.owner)), {method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({files: victims.map(f => f.path), dirs: items.filter(i => i.type === "dir").map(i => i.path)})});
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      last = ""; await load();
+      if (vOpen) closeViewer(); else render();
+      toast(d.failed ? `ما قدرت أحذف ${d.failed} ملف. يمكن مفتوح في برنامج ثاني` : `✓ انحذف ${d.deleted === 1 ? "الملف" : d.deleted + " ملف"}`, 5000);
+      return;
+    }
+    const paths = new Set(victims.map(f => "files/" + f.path));
+    await pushChange(`حذف يدوي لـ ${victims.length} ملف`, async treeSha => {
+      const t = await gh("GET", `/git/trees/${treeSha}?recursive=1`);
+      const changes = t.tree.filter(x => x.type === "blob" && paths.has(x.path))
+        .map(x => ({path: x.path, mode: x.mode, type: "blob", sha: null}));
+      const index = t.tree.find(x => x.path === ".naql/big.json");
+      if (index && victims.some(f => f.url)) {
+        const raw = await gh("GET", `/git/blobs/${index.sha}`);
+        const all = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.content.replace(/\s/g, "")), c => c.charCodeAt(0))));
+        const keep = all.filter(b => !paths.has("files/" + b.path));
+        if (keep.length !== all.length)
+          changes.push({path: index.path, mode: "100644", type: "blob", content: JSON.stringify(keep)});
+      }
+      return changes.length ? changes : null;
+    });
+    victims.forEach(f => gone.add(goneKey(f)));
+    dropGone();
+    if (vOpen) closeViewer(); else render();
+    toast(`✓ انحذف ${victims.length === 1 ? "الملف" : victims.length + " ملف"}. يختفي عند الباقين خلال دقايق`);
+  } catch (e) {
+    toast(e.status === 401 || e.status === 403 ? "ما انحذف: المفتاح منتهي أو ما عنده صلاحية" : "ما انحذف: " + e.message, 7000);
+  } finally { deleting = false; }
+}
+q("#delSel").onclick = () => removeItems([...sel].map(([path, v]) => ({path, ...v})));
+q("#vDel").onclick = () => { if (vItems[vIdx]) removeItems([vItems[vIdx]]); };
+
+// يرفع قطعة، ويعيد المحاولة لو انقطع النت
+async function sendBlob(blob, onProgress, onRetry) {
+  const b64 = await toBase64(blob);
+  for (let n = 1; ; n++) {
+    try { return await postBlob(b64, onProgress); }
+    catch (e) {
+      if (n > 6 || e.status === 401 || e.status === 404 || e.status === 422) throw e;
+      onRetry(); await sleep(Math.min(60000, 2000 * 2 ** n));
+    }
+  }
+}
+// ملف كبير: ينرفع قطع، وبعدها GitHub يجمّعه
+async function uploadBig(file, rel, show, onRetry, onSave) {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, "0")).join("");
+  const dir = ".naql/parts/" + id + "/", parts = [];
+  for (let off = 0; off < file.size; off += PIECE) {
+    const piece = file.slice(off, off + PIECE);
+    const sha = await sendBlob(piece, p => show(off + p * piece.size), onRetry);
+    parts.push({path: dir + String(parts.length).padStart(4, "0"), sha});
+  }
+  onSave();
+  await pushChange("رفع ملف كبير", () => [...parts, {path: dir + "meta.json",
+    content: JSON.stringify({path: rel, size: file.size, parts: parts.length})}]
+    .map(e => ({mode: "100644", type: "blob", ...e})));
+}
+let uploading = 0, wake = null;
+async function keepAwake(on) {      // ما نخلي شاشة التلفون تطفي أثناء الرفع
+  uploading += on ? 1 : -1;
+  q("#navUpN").classList.toggle("hidden", !uploading);
+  try {
+    if (uploading && !wake && navigator.wakeLock) wake = await navigator.wakeLock.request("screen");
+    if (!uploading && wake) { await wake.release(); wake = null; }
+  } catch (e) { wake = null; }
+}
+window.addEventListener("beforeunload", e => { if (uploading) e.preventDefault(); });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && uploading) { wake = null; uploading--; keepAwake(true); }
+});
+
+// ---------- الرفع لبرنامج الكمبيوتر ----------
+// الملف ينرسل على دفعات: يتحمّل انقطاع النت، ويتعدى حد الـ 100 ميجا في وضع الإنترنت
+const PART = 8 * 1024 * 1024;
+function sendPart(file, dir, uid, off, onProgress) {
+  return new Promise(ok => {
+    const end = Math.min(off + PART, file.size), x = new XMLHttpRequest();
+    x.open("POST", localApi("/api/upload", "&dir=" + enc(dir) + "&name=" + enc(file.name) +
+      "&uid=" + uid + "&offset=" + off + "&total=" + file.size));
+    x.upload.onprogress = e => { if (e.lengthComputable) onProgress(off + e.loaded); };
+    x.onload = () => {
+      let r = {}; try { r = JSON.parse(x.responseText); } catch (e) {}
+      ok({status: x.status, body: r, next: end});
+    };
+    x.onerror = () => ok({status: 0});
+    x.send(file.slice(off, end));
+  });
+}
+async function uploadLocal(list) {
+  const dir = uploadDir(), up = [];
+  for (const file of list) {
+    const box = document.createElement("div");
+    box.className = "row";
+    box.innerHTML = `<div class="info"><div class="nm" dir="auto">${esc(file.name)}</div><div class="prog"><i></i></div><div class="meta">0%</div></div>`;
+    q("#uploads").prepend(box);
+    const bar = box.querySelector("i"), meta = box.querySelector(".meta");
+    const show = done => {
+      const p = file.size ? Math.min(100, Math.round(done / file.size * 100)) : 100;
+      bar.style.width = p + "%"; meta.textContent = p + "% — " + size(done) + " من " + size(file.size);
+    };
+    const uid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join("");
+    let off = 0, tries = 0;
+    for (;;) {
+      const r = await sendPart(file, dir, uid, off, show);
+      if (r.status === 200) {
+        tries = 0;
+        if (r.body.done) {
+          bar.style.width = "100%"; meta.textContent = "✓ تم";
+          up.push({path: r.body.path, name: r.body.name}); break;
+        }
+        off = r.next; show(off); continue;
+      }
+      if (r.status === 409 && typeof r.body.received === "number") { off = r.body.received; continue; }
+      if (++tries > 5) { meta.textContent = "✗ فشل" + (r.status ? " (" + r.status + ")" : ": انقطع الاتصال"); break; }
+      meta.textContent = "انقطع الاتصال، بحاول مرة ثانية…";
+      await sleep(1500 * tries);
+    }
+  }
+  last = ""; await load();
+  if (!up.length) return;
+  q("#newDir").value = "";
+  uploadsReady(up, dir);
+}
+
+async function uploadAll(list) {
+  if (!list.length) return;
+  if (tab !== "up") open3("up");           // لو سحب الملفات وهو في صفحة ثانية
+  q("#upsCard").classList.remove("hidden"); q("#upDone").classList.add("hidden");
+  setTimeout(() => q("#upsCard").scrollIntoView({behavior: "smooth", block: "nearest"}), 60);
+  keepAwake(true);
+  try { await (LOCAL ? uploadLocal(list) : uploadGitHub(list)); }
+  finally { keepAwake(false); }
+}
+
+async function uploadGitHub(list) {
+  const msg = q("#upMsg"); msg.className = "msg"; msg.textContent = "";
+  const dir = uploadDir();
+  const taken = new Set(listed.map(f => f.path.toLowerCase()));
+  const entries = [], up = [];
+  let big = 0;
+  for (const file of list) {
+    const box = document.createElement("div");
+    box.className = "row";
+    box.innerHTML = `<div class="info"><div class="nm" dir="auto">${esc(file.name)}</div><div class="prog"><i></i></div><div class="meta">بانتظار الرفع…</div></div>`;
+    q("#uploads").prepend(box);
+    const bar = box.querySelector("i"), meta = box.querySelector(".meta");
+    if (file.size > MAX_UPLOAD) { meta.textContent = "✗ أكبر من 2 جيجا. أرسله ببرنامج الكمبيوتر، ما فيه حد"; continue; }
+    let name = cleanName(file.name) || "ملف";
+    const dot = name.lastIndexOf("."), stem = dot > 0 ? name.slice(0, dot) : name, ex = dot > 0 ? name.slice(dot) : "";
+    let rel = (dir ? dir + "/" : "") + name, i = 1;
+    while (taken.has(rel.toLowerCase())) rel = (dir ? dir + "/" : "") + `${stem} (${i++})${ex}`;
+    taken.add(rel.toLowerCase());
+    try {
+      meta.textContent = "جاري التجهيز…";
+      const show = done => {
+        const p = file.size ? Math.min(100, Math.floor(done / file.size * 100)) : 100;
+        bar.style.width = p + "%"; meta.textContent = p + "% — " + size(done) + " من " + size(file.size);
+      };
+      const retry = () => { meta.textContent = "انقطع الاتصال، بحاول مرة ثانية…"; };
+      if (file.size > BIG_FILE) {
+        await uploadBig(file, rel, show, retry, () => { meta.textContent = "جاري الحفظ…"; }); big++;
+        meta.textContent = "✓ انرفع. GitHub يجهّزه الحين";
+      } else {
+        entries.push({path: "files/" + rel, sha: await sendBlob(file, p => show(p * file.size), retry)});
+        meta.textContent = "✓ انرفع";
+      }
+      up.push({path: rel, name: rel.split("/").pop()});
+      bar.style.width = "100%";
+    } catch (e) {
+      meta.textContent = "✗ فشل: " + e.message;
+    }
+  }
+  if (!up.length) return;
+  try {
+    msg.textContent = "جاري الحفظ في المستودع…";
+    if (entries.length) await commit(entries);
+    q("#newDir").value = "";
+    msg.textContent = `✓ تم رفع ${up.length} ملف. ` + (big
+      ? "الملفات الكبيرة تظهر في القائمة خلال دقيقتين إلى ربع ساعة حسب حجمها. تقدر تسكّر الصفحة الحين."
+      : "بتظهر في القائمة خلال دقيقة إلى دقيقتين.");
+    uploadsReady(up, dir);
+    (async () => { for (let k = 0; k < (big ? 60 : 12); k++) { await sleep(15000); last = ""; await load(); } })();
+  } catch (e) {
+    msg.className = "msg err";
+    msg.textContent = (e.status === 401 || e.status === 403)
+      ? "المفتاح ما عنده صلاحية. سوِّ مفتاح جديد فيه صلاحية Contents: Read and write."
+      : "فشل الحفظ: " + e.message;
+  }
+}
+
+q("#pick").onchange = e => { uploadAll([...e.target.files]); e.target.value = ""; };
+const drop = q("#drop");
+["dragenter", "dragover"].forEach(t => document.addEventListener(t, e => {
+  e.preventDefault(); if (LOCAL || token) drop.classList.add("over");
+}));
+document.addEventListener("dragleave", e => { if (!e.relatedTarget) drop.classList.remove("over"); });
+document.addEventListener("drop", e => {
+  e.preventDefault(); drop.classList.remove("over");
+  if ((LOCAL || token) && e.dataTransfer.files.length) uploadAll([...e.dataTransfer.files]);
+});
+
+// ---------- البداية ----------
+applyView();
+showUpload();
+if (isPhone) q("#dropText").textContent = "صور، فيديو، أو أي ملف من تلفونك";
+if (LOCAL) {
+  q("#upLimit").classList.add("hidden");
+  q("#lanAlt").classList.toggle("hidden", !LOCAL.pub); q("#lanUrl").textContent = LOCAL.lan;
+  q("#dropText").textContent = LOCAL.owner ? "اسحب الملفات هنا عشان توصل للتلفون، أو" : "اختر ملفات توصل للكمبيوتر";
+  if (LOCAL.owner) {      // هذي شاشة الكمبيوتر نفسه
+    q("#folderLine").textContent = "المجلد: " + LOCAL.folder; q("#folderLine").classList.remove("hidden");
+  }
+}
+route();
+load();
+setInterval(load, LOCAL ? 4000 : 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+
+// ---------- تثبيت التطبيق ----------
+if (!LOCAL && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!LOCAL && isPhone && !isApp && !stored("naql_noinstall")) {
+  q("#installSteps").innerHTML = (isIOS
+    ? ["افتح هالصفحة في <b>Safari</b>.",
+       "اضغط زر المشاركة (مربع فيه سهم لفوق). لو ما شفته، اضغط ••• أول.",
+       "اختار <b>إضافة إلى الشاشة الرئيسية</b>، وبعدين <b>إضافة</b>."]
+    : ["افتح هالصفحة في <b>Chrome</b>.",
+       "اضغط ⋮ فوق.",
+       "اختار <b>إضافة إلى الشاشة الرئيسية</b> أو <b>تثبيت التطبيق</b>."]).map(x => `<li>${x}</li>`).join("");
+  q("#installCard").classList.remove("hidden");
+}
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installEvt = e;
+  q("#installSteps").classList.add("hidden"); q("#installBtn").classList.remove("hidden");
+});
+q("#installBtn").onclick = async () => {
+  if (!installEvt) return;
+  installEvt.prompt(); await installEvt.userChoice; installEvt = null; q("#installCard").classList.add("hidden");
+};
+q("#installNo").onclick = () => { store("naql_noinstall", "1"); q("#installCard").classList.add("hidden"); };
+window.addEventListener("appinstalled", () => q("#installCard").classList.add("hidden"));
+</script>
+</body>
+</html>
